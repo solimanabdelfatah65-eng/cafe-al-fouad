@@ -502,6 +502,168 @@
     #qrPrintArea .table-qrcard{color:#000!important;}
     #qrPrintArea .table-qrcard .table-qr-title,#qrPrintArea .table-qrcard .qr-brand,#qrPrintArea .table-qrcard .qr-instruction{color:#000!important;}
   }
+  /* Coffee Beyond Ordinary — warm espresso, latte bronze and soft cream */
+  :root{
+    --bg:#1A120E;--surface:#3A2418;--line:rgba(168,132,98,.3);--ink:#F5EFE6;--muted:#D5C4AE;
+    --accent:#A88462;--dark:#6B4A2E;--cream:#D5C4AE;--green:#91A68E;--red:#B97768;
+  }
+  html{background:#1A120E;}
+  body{isolation:isolate;background:radial-gradient(ellipse at 74% 7%,rgba(107,74,46,.2),transparent 36%),linear-gradient(145deg,#1A120E,#241710 55%,#1A120E);color:#F5EFE6;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;}
+  body:before{background:radial-gradient(ellipse at 78% 20%,rgba(168,132,98,.2),transparent 31%),radial-gradient(ellipse at 20% 58%,rgba(107,74,46,.24),transparent 38%),radial-gradient(ellipse at 48% 92%,rgba(58,36,24,.55),transparent 40%);filter:blur(48px);}
+  nav{position:sticky;top:12px;width:min(1120px,calc(100% - 32px));margin:12px auto 0;padding:8px 14px;border:1px solid rgba(168,132,98,.36);border-radius:999px;background:rgba(26,18,14,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 36px rgba(0,0,0,.26);}
+  .navbrand .logo{filter:drop-shadow(0 0 10px rgba(168,132,98,.24));}
+  .navbrand .name{color:#F5EFE6;font-family:'Alexandria','Aref Ruqaa',sans-serif;font-size:19px;}
+  .navbrand .name small{color:#A88462;font-family:'Cormorant Garamond','Cinzel Decorative',serif;}
+  .navside{gap:8px;}
+  .tablepill{color:#F5EFE6;background:rgba(58,36,24,.72);border:1px solid rgba(168,132,98,.4);box-shadow:0 0 20px rgba(168,132,98,.12);animation:softGoldPulse 3s ease-in-out infinite;}
+  .langbtn{border-color:transparent;color:#1A120E;background:#D5C4AE;font-family:'Tajawal',sans-serif;}
+  .langbtn:hover{background:#F5EFE6;color:#1A120E;box-shadow:0 6px 20px rgba(168,132,98,.22);}
+  .hero{max-width:1120px;min-height:500px;padding-top:68px;padding-bottom:58px;gap:clamp(28px,6vw,78px);}
+  .eyebrow{color:#A88462;}
+  .eyebrow:before{background:linear-gradient(90deg,#6B4A2E,#A88462);}
+  .hero h1{color:#F5EFE6;font-family:'Alexandria','Aref Ruqaa',sans-serif;font-size:clamp(38px,6vw,68px);line-height:1.35;}
+  .hero h1 em{font-family:'Cormorant Garamond','Aref Ruqaa',serif;font-weight:700;background:none;color:#A88462;-webkit-text-fill-color:#A88462;animation:none;}
+  .hero p,.center p{color:#D5C4AE;}
+  .hero h1:after{content:"";display:block;width:110px;height:7px;margin:10px 0 0;border-radius:100%;border-top:2px solid #A88462;transform:rotate(-3deg);opacity:.8;}
+  .hero .art{position:relative;isolation:isolate;min-height:410px;display:grid;place-items:center;background:radial-gradient(ellipse at 52% 48%,rgba(168,132,98,.25),rgba(107,74,46,.13) 37%,transparent 68%);}
+  .hero .art:before,.hero .art:after{z-index:2;background:linear-gradient(180deg,transparent,rgba(213,196,174,.65),rgba(168,132,98,.24),transparent);filter:blur(7px);height:76px;}
+  .hero .art:before{left:43%;}
+  .hero .art:after{left:54%;}
+  .hero .art img{z-index:1;max-width:390px;border:1px solid rgba(213,196,174,.55);filter:sepia(.12) saturate(.95) brightness(.92);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 48px rgba(168,132,98,.2);}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .hero .cta{display:inline-flex;justify-content:center;align-items:center;min-height:48px;color:#1A120E;background:#D5C4AE;box-shadow:0 10px 28px rgba(0,0,0,.25),0 0 22px rgba(168,132,98,.12);animation:softGoldPulse 4s ease-in-out infinite;}
+  .hero .cta:hover{color:#1A120E;background:#F5EFE6;box-shadow:0 14px 32px rgba(0,0,0,.3),0 0 24px rgba(168,132,98,.2);}
+  .hero .cta-secondary{color:#F5EFE6;background:rgba(58,36,24,.58);border:1px solid rgba(168,132,98,.48);box-shadow:inset 0 1px rgba(255,255,255,.06);}
+  .hero .cta-secondary:hover{color:#F5EFE6;background:rgba(107,74,46,.7);}
+  .hero-badges{position:absolute;z-index:3;inset-inline-start:-34px;top:50%;display:grid;gap:10px;transform:translateY(-50%);}
+  .hero-badges span{padding:10px 14px;border:1px solid rgba(168,132,98,.36);border-radius:999px;background:rgba(58,36,24,.62);backdrop-filter:blur(14px);color:#F5EFE6;font:600 13px 'Tajawal',sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.18);white-space:nowrap;}
+  .hero-badges span:before{content:"✦";margin-inline-end:8px;color:#A88462;}
+  .hero-bean{position:absolute;z-index:2;width:20px;height:12px;border:1px solid rgba(213,196,174,.4);border-radius:50%;background:linear-gradient(135deg,#6B4A2E,#3A2418);box-shadow:0 6px 16px rgba(0,0,0,.24);pointer-events:none;animation:beanFloat 5s ease-in-out infinite;}
+  .hero-bean:after{content:"";position:absolute;inset:2px 8px;border-inline-start:1px solid rgba(213,196,174,.38);border-radius:50%;transform:rotate(12deg);}
+  .bean-one{top:18%;inset-inline-end:10%;transform:rotate(28deg);}
+  .bean-two{top:72%;inset-inline-end:3%;width:15px;height:10px;animation-delay:-1.8s;}
+  .bean-three{top:25%;inset-inline-start:4%;width:16px;height:10px;animation-delay:-3.2s;}
+  @keyframes beanFloat{0%,100%{translate:0 0;rotate:-8deg;}50%{translate:6px -13px;rotate:18deg;}}
+  .menu h2,.center h2,.qrpanel-head h2,.repsec h3{color:#F5EFE6;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;}
+  .menu .sub{color:#D5C4AE;}
+  .searchbox input{border-color:rgba(168,132,98,.36);background:rgba(58,36,24,.55);backdrop-filter:blur(14px);color:#F5EFE6;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.24);}
+  .searchbox input::placeholder{color:rgba(213,196,174,.7);}
+  .search-icon{color:#A88462;}
+  .search-clear{color:#F5EFE6;background:rgba(168,132,98,.2);}
+  .search-clear:hover{background:rgba(168,132,98,.38);}
+  .category-pill{border-color:rgba(168,132,98,.3);background:rgba(58,36,24,.55);backdrop-filter:blur(14px);color:#D5C4AE;font-family:'Tajawal',sans-serif;}
+  .category-pill:hover{background:rgba(107,74,46,.58);border-color:#A88462;}
+  .category-pill.active{color:#1A120E;background:#D5C4AE;border-color:#D5C4AE;box-shadow:0 7px 22px rgba(168,132,98,.2);}
+  .category-count{background:rgba(74,74,72,.25);color:#D5C4AE;}
+  .category-pill.active .category-count{background:rgba(26,18,14,.12);color:#4A4A48;}
+  .menu-empty{border-color:rgba(168,132,98,.36);background:rgba(58,36,24,.55);color:#D5C4AE;}
+  .show-all-btn{color:#D5C4AE;font-family:'Tajawal',sans-serif;}
+  .card,.mcard,.pinbox,.order,.table-qr-section,.table-qrcard,.qrcard,.repcard,.repsec,.menu-empty{color:#F5EFE6;border-color:rgba(168,132,98,.3);background:rgba(58,36,24,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 48px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035);}
+  .card{border-radius:24px;}
+  .card:after{background:linear-gradient(115deg,transparent 20%,rgba(168,132,98,.15),rgba(213,196,174,.06),transparent 75%);}
+  .card:hover{border-color:rgba(168,132,98,.75);box-shadow:0 28px 60px rgba(0,0,0,.42),0 0 0 1px rgba(168,132,98,.2),0 0 28px rgba(168,132,98,.12);}
+  .cimg{border-color:rgba(168,132,98,.25);}
+  .card .nm,.mnm{color:#F5EFE6;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;}
+  .card .alt,.malt{color:#D5C4AE;}
+  .price,.mprice,.mprice2{border-color:rgba(168,132,98,.58);background:rgba(107,74,46,.34);color:#D5C4AE;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;animation:pricePulse 3s ease-in-out infinite;}
+  @keyframes pricePulse{0%,100%{box-shadow:0 0 0 rgba(168,132,98,0);}50%{box-shadow:0 0 16px rgba(168,132,98,.2);}}
+  .stepper{border-color:rgba(168,132,98,.28);background:rgba(26,18,14,.66);}
+  .stepper button{color:#1A120E;background:#D5C4AE;box-shadow:0 4px 14px rgba(168,132,98,.16);}
+  .stepper button:hover{background:#F5EFE6;color:#1A120E;}
+  .stepper span{color:#F5EFE6;font-family:'Alexandria',sans-serif;}
+  .stepper span.bump{color:#D5C4AE;}
+  .cta{color:#1A120E;background:#D5C4AE;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 19px rgba(168,132,98,.16);font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;animation:buttonGoldFlow 5s linear infinite,pulseGold 3.2s ease-in-out infinite;}
+  .cta:hover{color:#1A120E;background:#F5EFE6;box-shadow:0 14px 34px rgba(168,132,98,.24);}
+  .cta-secondary{color:#F5EFE6;background:rgba(58,36,24,.58);border:1px solid rgba(168,132,98,.45);}
+  .cta-secondary:hover{color:#F5EFE6;background:rgba(107,74,46,.72);}
+  @keyframes softGoldPulse{0%,100%{box-shadow:0 0 12px rgba(168,132,98,.12);}50%{box-shadow:0 0 24px rgba(168,132,98,.3);}}
+  @keyframes buttonGoldFlow{to{background-position:220% 0;}}
+  @keyframes pulseGold{0%,100%{filter:brightness(1);}50%{filter:brightness(1.035);}}
+  @keyframes goldText{to{background-position:220% center;}}
+  @keyframes tableAlert{0%,100%{transform:scale(1);box-shadow:0 6px 16px rgba(107,74,46,.22);}50%{transform:scale(1.08);box-shadow:0 0 0 7px rgba(168,132,98,.2),0 10px 24px rgba(107,74,46,.3);}}
+  .overlay{background:rgba(12,8,6,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+  .mcard{border-color:rgba(168,132,98,.42);background:rgba(36,23,16,.96);box-shadow:0 30px 90px rgba(0,0,0,.62),0 0 34px rgba(168,132,98,.12);}
+  .mimg{border-color:rgba(168,132,98,.32);}
+  .mclose{background:rgba(107,74,46,.86);color:#F5EFE6;}
+  .mclose:hover{background:#A88462;color:#1A120E;}
+  .cartbar{background:rgba(26,18,14,.92);border:1px solid rgba(168,132,98,.32);border-bottom:0;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 -16px 48px rgba(0,0,0,.45),0 0 22px rgba(168,132,98,.08);}
+  .cartbar .total{color:#F5EFE6;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;}
+  .cartbar .total small{color:#D5C4AE;font-family:'Tajawal',sans-serif;}
+  .cartbar .cta{color:#1A120E;background:#D5C4AE;}
+  #cartTotal.cart-pop-number{display:inline-block;animation:numberPop .42s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes numberPop{0%,100%{transform:scale(1);}45%{transform:scale(1.25);color:#D5C4AE;}}
+  .pinbox{border-color:rgba(168,132,98,.36);}
+  .pinbox h2,.ctitle{color:#D5C4AE;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;}
+  .pinbox .hint{color:#D5C4AE;}
+  .pinbox input,.finput{border-color:rgba(168,132,98,.36);background:rgba(26,18,14,.82);color:#F5EFE6;font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;direction:ltr;}
+  .pinbox input:focus,.finput:focus{border-color:#A88462;box-shadow:0 0 0 4px rgba(168,132,98,.16);}
+  .order{border-right-color:#A88462;}
+  .order.ready{border-right-color:var(--green);}
+  .order .tnum{color:#1A120E;background:#D5C4AE;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;animation:softGoldPulse 3s ease-in-out infinite;}
+  .order .time,.order .lines span,.repcard .rl,.barcol small{color:#D5C4AE;}
+  .order .lines,.order .head{color:#F5EFE6;}
+  .order .ototal{color:#D5C4AE;border-color:rgba(168,132,98,.34);}
+  .badge{color:#1A120E;background:#D5C4AE;}
+  .badge.ready,.btn-ready{background:linear-gradient(120deg,#91A68E,#B7C7B1);color:#172017;}
+  .btn-paid{border-color:rgba(168,132,98,.38)!important;background:rgba(168,132,98,.14);color:#D5C4AE;}
+  .chipbtn{border-color:rgba(168,132,98,.34);background:rgba(58,36,24,.65);color:#D5C4AE;font-family:'Tajawal',sans-serif;}
+  .chipbtn.on,.chipbtn:hover{background:#D5C4AE;color:#1A120E;}
+  .repcard .rv,.reprow b,.mprice2,.flabel{color:#D5C4AE;}
+  .repsec h3{color:#F5EFE6;}
+  .reprow,.mrow{border-color:rgba(168,132,98,.25);}
+  .mrow .minfo b{color:#F5EFE6;}
+  .mrow .minfo span{color:#D5C4AE;}
+  .mstat{background:rgba(185,119,104,.2);color:#E2A99A;}
+  .mstat.on{background:rgba(145,166,142,.18);color:#B7C7B1;}
+  .fcheck,.livehint,.empty{color:#D5C4AE;}
+  .fcheck input{accent-color:#A88462;}
+  .err{background:rgba(185,119,104,.18);border-color:#B97768;color:#F1C5BA;}
+  .table-qr-section{border-color:rgba(168,132,98,.32);background:rgba(58,36,24,.55);}
+  .table-qrcard{border-color:rgba(168,132,98,.36);}
+  .table-qrcard .table-qr-title{color:#D5C4AE;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;}
+  .table-qrcard .qr-brand{color:#F5EFE6;}
+  .table-qrcard .qr-instruction{color:#D5C4AE;}
+  .table-qrcard img{border-color:rgba(168,132,98,.35);}
+  .qrcard{color:#F5EFE6;background:rgba(58,36,24,.68);}
+  .signature{color:#D5C4AE!important;font-family:'Cormorant Garamond','Cinzel Decorative',serif!important;font-size:14px!important;letter-spacing:.08em!important;animation:signatureGlow 3.4s ease-in-out infinite alternate;}
+  @keyframes signatureGlow{from{text-shadow:0 0 5px rgba(168,132,98,.12);}to{text-shadow:0 0 14px rgba(168,132,98,.42);}}
+  footer{color:#D5C4AE;background:rgba(26,18,14,.65);border-color:rgba(168,132,98,.25);}
+  .ambience-canvas{opacity:.23;}
+  .scroll-progress{background:rgba(168,132,98,.1);}
+  .scroll-progress span{background:linear-gradient(90deg,#6B4A2E,#A88462,#D5C4AE);box-shadow:0 0 14px rgba(168,132,98,.45);}
+  .preloader{background:#1A120E;}
+  .preloader:before,.preloader:after{background:linear-gradient(145deg,#241710,#1A120E);box-shadow:0 0 50px rgba(168,132,98,.1);}
+  .preloader:before{border-right-color:rgba(168,132,98,.22);}
+  .preloader:after{border-left-color:rgba(168,132,98,.22);}
+  .preloader-cup{color:#A88462;filter:drop-shadow(0 0 18px rgba(168,132,98,.32));}
+  .preloader-title{color:#F5EFE6;}
+  .preloader-subtitle{color:#D5C4AE;}
+  .preloader-steam i{background:linear-gradient(transparent,#D5C4AE,transparent);}
+  .fly-dot{background:radial-gradient(circle at 35% 30%,#F5EFE6,#D5C4AE 58%,#A88462);box-shadow:0 0 16px rgba(213,196,174,.65),0 0 30px rgba(168,132,98,.36);}
+  .reveal-ready .reveal{transition:opacity .72s ease,transform .72s cubic-bezier(.18,.78,.22,1);transition-delay:var(--reveal-delay,0ms);}
+  @media(max-width:720px){
+    nav{width:calc(100% - 20px);top:8px;margin-top:8px;padding:7px 10px;}
+    .navbrand{gap:7px;}
+    .navbrand .logo{width:32px;height:32px;}
+    .navbrand .name{font-size:16px;}
+    .navside{gap:5px;}
+    .tablepill{padding:5px 9px;font-size:11px;}
+    .langbtn{padding:6px 10px;font-size:12px;}
+    .hero{padding-top:46px;padding-bottom:36px;}
+    .hero h1:after{margin-inline:auto;}
+    .hero-actions{justify-content:center;}
+    .hero .art{min-height:300px;}
+    .hero .art img{max-width:270px;}
+    .hero-badges{inset-inline-start:50%;top:auto;bottom:-14px;display:flex;width:max-content;max-width:100%;justify-content:center;gap:6px;transform:translateX(50%);}
+    html[dir="ltr"] .hero-badges{transform:translateX(-50%);}
+    .hero-badges span{padding:8px 10px;font-size:11px;}
+  }
+  @media(max-width:390px){.hero-badges span{padding:7px 8px;font-size:10px;}.hero-badges span:before{margin-inline-end:4px;}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+    .reveal-ready .reveal{opacity:1!important;transform:none!important;}
+    .ambience-canvas{display:none!important;}
+  }
 </style>
 </head>
 <body>
@@ -524,10 +686,10 @@
 <nav>
   <div class="navbrand">
     <svg class="logo" viewBox="0 0 48 48" fill="none">
-      <path d="M10 18h22v14a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V18z" fill="#C69763" stroke="#1C120D" stroke-width="2"/>
-      <path d="M32 20h4a5 5 0 0 1 0 10h-4" stroke="#1C120D" stroke-width="2"/>
-      <path d="M17 13c0-3 3-3 3-6M24 13c0-3 3-3 3-6" stroke="#1C120D" stroke-width="2" stroke-linecap="round"/>
-      <ellipse cx="21" cy="44" rx="15" ry="2.5" fill="#E7D7C2"/>
+      <path d="M10 18h22v14a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8V18z" fill="#A88462" stroke="#1A120E" stroke-width="2"/>
+      <path d="M32 20h4a5 5 0 0 1 0 10h-4" stroke="#1A120E" stroke-width="2"/>
+      <path d="M17 13c0-3 3-3 3-6M24 13c0-3 3-3 3-6" stroke="#1A120E" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="21" cy="44" rx="15" ry="2.5" fill="#D5C4AE"/>
     </svg>
     <div class="name"><span data-i18n="brand_ar">كافيه الفؤاد</span><small>CAFE AL FOUAD</small></div>
   </div>
@@ -572,7 +734,7 @@ const PHOTOS = {
   coffee:     'https://live.staticflickr.com/3569/3454217334_2e1dc65c76.jpg'
 };
 const HERO_IMG = PHOTOS.coffee;
-const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c100b"/><stop offset="1" stop-color="#26140d"/></linearGradient></defs><rect width="640" height="440" fill="url(#g)"/><circle cx="320" cy="212" r="118" fill="#2a1a12" opacity=".82"/><path d="M223 177h166v106a62 62 0 0 1-62 62h-42a62 62 0 0 1-62-62V177Zm166 24h35a40 40 0 0 1 0 80h-35" fill="#d4af37" stroke="#0d0705" stroke-width="13" stroke-linejoin="round"/><path d="M263 146c-13-20 13-27 0-48m56 48c-13-20 13-27 0-48m56 48c-13-20 13-27 0-48" fill="none" stroke="#f5d061" stroke-width="11" stroke-linecap="round" opacity=".7"/></svg>');
+const FALLBACK_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a120e"/><stop offset="1" stop-color="#241710"/></linearGradient></defs><rect width="640" height="440" fill="url(#g)"/><circle cx="320" cy="212" r="118" fill="#3a2418" opacity=".82"/><path d="M223 177h166v106a62 62 0 0 1-62 62h-42a62 62 0 0 1-62-62V177Zm166 24h35a40 40 0 0 1 0 80h-35" fill="#a88462" stroke="#1a120e" stroke-width="13" stroke-linejoin="round"/><path d="M263 146c-13-20 13-27 0-48m56 48c-13-20 13-27 0-48m56 48c-13-20 13-27 0-48" fill="none" stroke="#d5c4ae" stroke-width="11" stroke-linecap="round" opacity=".7"/></svg>');
 function imgFallback(el){ el.onerror = null; el.src = FALLBACK_IMG; }
 let revealObserver = null;
 function initScrollReveal(root){
@@ -660,7 +822,7 @@ function initAmbienceParticles(){
           size:4+Math.random()*8,speed:.12+Math.random()*.32,
           drift:(Math.random()-.5)*.24,rotation:Math.random()*Math.PI*2,
           spin:(Math.random()-.5)*.009,petal:Math.random()>.48,
-          hue:Math.random()>.55?'#E57A77':'#D4AF37',alpha:.12+Math.random()*.2
+          hue:Math.random()>.55?'#A88462':'#D5C4AE',alpha:.12+Math.random()*.2
         });
       }
     }
@@ -697,7 +859,7 @@ function initAmbienceParticles(){
         context.ellipse(0,0,particle.size*1.2,particle.size*.67,0,0,Math.PI*2);
         context.fill();
         context.globalAlpha=particle.alpha*.72;
-        context.strokeStyle='#1C100B';
+        context.strokeStyle='#241710';
         context.lineWidth=1.2;
         context.beginPath();
         context.moveTo(-particle.size*.65,0);
@@ -727,8 +889,10 @@ let lang = 'ar';
 const T = {
   ar:{brand_ar:'كافيه الفؤاد',foot:'كافيه الفؤاد — القهوة عندنا حكاية ☕',
       eyebrow:'تجربة قهوة فاخرة',hero_a:'قهوة',hero_b:'ورا العادي',
-      hero_p:'بنات مختارة بعناية، تحميص على مزاجنا، وطلبك يوصل للكاشير في ثانية من موبايلك وانت قاعد على الترابيزة.',
-      cta:'استكشف المنيو',menu_h:'المنيو',menu_sub:'دوس على أي صنف تشوفه',
+      hero_p:'حبوب مختارة بعناية، تحميص على مزاجنا، وطلبك يوصل للكاشير في ثانية من موبايلك وانت قاعد على الترابيزة.',
+      cta:'استكشف المنيو',hero_cta_secondary:'اكتشف تشكيلتنا',hero_badge_beans:'بن مختار بعناية',
+      hero_badge_roast:'تحميص طازج',hero_badge_delivery:'وصول فوري للكاشير',
+      menu_h:'المنيو',menu_sub:'دوس على أي صنف تشوفه',
       table:'ترابيزة',table_no:'ترابيزة رقم',your_table:'أنت الآن على ترابيزة رقم',total:'الإجمالي',place_order:'اطلب دلوقتي',add:'ضيف للطلب',
       sent_h:'طلبك وصل ✅',sent_p:'الكاشير شاف طلبك دلوقتي وهيجهزه. ممكن تطلب حاجة تانية في أي وقت.',
       again:'اطلب حاجة تانية',bad_table:'الرابط ده مش مظبوط. صور الـ QR اللي على الترابيزة من تاني.',
@@ -738,6 +902,7 @@ const T = {
       cat_specialty:'قهوة مختصة',cat_iced:'قهوة مثلجة',cat_tea:'شاي ومشروبات دافئة',
       cat_juice:'عصائر وسموذي',cat_milkshake:'ميلك شيك وبارد',cat_dessert:'حلويات ومخبوزات',
       cashier_title:'شاشة الكاشير',pin_h:'دخول الكاشير',pin_hint:'الرقم السري للكاشير بس',pin_btn:'دخول',pin_wrong:'الرقم السري غلط',
+      auth_unavailable:'خدمة تسجيل الدخول غير متاحة حالياً. حاول لاحقاً أو تحقق من نشر Edge Function.',
       no_orders:'مفيش طلبات لسه... أول طلب هيظهر هنا لوحده 👇',
       st_new:'جديد',st_ready:'جاهز',btn_ready:'اتجهز ✅',btn_paid:'اتدفع 💰',egp:'ج',
       reports:'التقارير',today:'مبيعات اليوم',last_hour:'آخر ساعة',orders_count:'طلب',avg_order:'متوسط الطلب',
@@ -753,7 +918,9 @@ const T = {
   en:{brand_ar:'كافيه الفؤاد',foot:'Cafe Al Fouad — where coffee tells a story ☕',
       eyebrow:'A PREMIUM COFFEE EXPERIENCE',hero_a:'Coffee',hero_b:'Beyond Ordinary',
       hero_p:'Carefully selected beans, roasted our way, and your order reaches the cashier in a second, right from your phone at the table.',
-      cta:'Explore the menu',menu_h:'Our Menu',menu_sub:'Tap any item to see it',
+      cta:'Explore the menu',hero_cta_secondary:'Discover our collection',hero_badge_beans:'Carefully selected beans',
+      hero_badge_roast:'Freshly roasted',hero_badge_delivery:'Instant cashier delivery',
+      menu_h:'Our Menu',menu_sub:'Tap any item to see it',
       table:'Table',table_no:'Table No.',your_table:'You are now at table',total:'Total',place_order:'Place order',add:'Add to order',
       sent_h:'Order received ✅',sent_p:'The cashier can see your order now and will prepare it. You can order more anytime.',
       again:'Order more',bad_table:'This link is not valid. Scan the QR code on your table again.',
@@ -763,6 +930,7 @@ const T = {
       cat_specialty:'Specialty coffee',cat_iced:'Iced coffee',cat_tea:'Tea & warm drinks',
       cat_juice:'Juices & smoothies',cat_milkshake:'Milkshakes & cold drinks',cat_dessert:'Desserts & bakery',
       cashier_title:'Cashier screen',pin_h:'Cashier login',pin_hint:'For the cashier only',pin_btn:'Log in',pin_wrong:'Wrong PIN',
+      auth_unavailable:'Login service is currently unavailable. Try again later or check the deployed Edge Function.',
       no_orders:'No orders yet... the first one will appear here by itself 👇',
       st_new:'New',st_ready:'Ready',btn_ready:'Ready ✅',btn_paid:'Paid 💰',egp:'EGP',
       reports:'Reports',today:'Today\'s sales',last_hour:'Last hour',orders_count:'orders',avg_order:'Average order',
@@ -924,9 +1092,22 @@ function heroHTML(){
       <div class="eyebrow">${t('eyebrow')}</div>
       <h1>${t('hero_a')}<br><em>${t('hero_b')}</em></h1>
       <p>${t('hero_p')}</p>
-      <a class="cta" href="#menu">${t('cta')}</a>
+      <div class="hero-actions">
+        <a class="cta" href="#menu">${t('cta')}</a>
+        <a class="cta cta-secondary" href="#menu">${t('hero_cta_secondary')}</a>
+      </div>
     </div>
-    <div class="art"><img src="${HERO_IMG}" alt="Coffee" onerror="imgFallback(this)"></div>
+    <div class="art">
+      <img src="${HERO_IMG}" alt="Coffee" onerror="imgFallback(this)">
+      <span class="hero-bean bean-one" aria-hidden="true"></span>
+      <span class="hero-bean bean-two" aria-hidden="true"></span>
+      <span class="hero-bean bean-three" aria-hidden="true"></span>
+      <div class="hero-badges">
+        <span>${t('hero_badge_beans')}</span>
+        <span>${t('hero_badge_roast')}</span>
+        <span>${t('hero_badge_delivery')}</span>
+      </div>
+    </div>
   </section>`;
 }
 
@@ -1166,6 +1347,23 @@ async function cashierCall(action, extra){
   return res.json();
 }
 
+function normalizePinDigits(value){
+  return String(value || '').replace(/[٠-٩۰-۹]/g, digit=>{
+    const code = digit.charCodeAt(0);
+    return String.fromCharCode(code >= 0x06F0 ? 48 + code - 0x06F0 : 48 + code - 0x0660);
+  });
+}
+
+function bindPinDigitNormalization(input){
+  input.addEventListener('input',()=>{
+    const normalized = normalizePinDigits(input.value);
+    if(normalized === input.value) return;
+    const position = input.selectionStart;
+    input.value = normalized;
+    if(position !== null) input.setSelectionRange(position,position);
+  });
+}
+
 function renderCashier(){
   document.getElementById('cartbar').classList.remove('show');
   const app = document.getElementById('app');
@@ -1178,7 +1376,9 @@ function renderCashier(){
       <div class="err" id="pinErr"></div>
       <button class="cta" style="width:100%" onclick="tryPin()">${t('pin_btn')}</button>
     </div>`;
-    document.getElementById('pinIn').addEventListener('keydown', e=>{ if(e.key==='Enter') tryPin(); });
+    const pinInput = document.getElementById('pinIn');
+    bindPinDigitNormalization(pinInput);
+    pinInput.addEventListener('keydown', e=>{ if(e.key==='Enter') tryPin(); });
     initScrollReveal(app);
     return;
   }
@@ -1198,17 +1398,20 @@ function renderCashier(){
 
 async function tryPin(){
   unlockOrderAudio();
-  const v = document.getElementById('pinIn').value.trim();
+  const pinInput = document.getElementById('pinIn');
+  const v = normalizePinDigits(pinInput.value.trim());
+  pinInput.value = v;
   cashierPin = v;
-  let ok = false;
+  let ok = false, serviceUnavailable = false;
   try{
     const r = await cashierCall('ping');
+    if(r && r.code === 'NOT_FOUND') throw new Error(r.message || 'Cashier Edge Function was not found');
     ok = r && r.ok;
-  }catch(e){ ok = false; }
+  }catch(e){ ok = false; serviceUnavailable = true; }
   if(ok){ cashierOK = true; renderCashier(); return; }
   cashierPin = '';
   const e = document.getElementById('pinErr');
-  e.textContent = t('pin_wrong');
+  e.textContent = t(serviceUnavailable?'auth_unavailable':'pin_wrong');
   e.style.display = 'block';
 }
 
@@ -1265,7 +1468,9 @@ function renderAdmin(){
       <div class="err" id="pinErr"></div>
       <button class="cta" style="width:100%" onclick="tryAdminPin()">${t('pin_btn')}</button>
     </div>`;
-    document.getElementById('pinIn').addEventListener('keydown', e=>{ if(e.key==='Enter') tryAdminPin(); });
+    const pinInput = document.getElementById('pinIn');
+    bindPinDigitNormalization(pinInput);
+    pinInput.addEventListener('keydown', e=>{ if(e.key==='Enter') tryAdminPin(); });
     initScrollReveal(app);
     return;
   }
@@ -1295,16 +1500,19 @@ function renderAdminQR(){
 }
 
 async function tryAdminPin(){
-  adminPin = document.getElementById('pinIn').value.trim();
-  let ok = false;
+  const pinInput = document.getElementById('pinIn');
+  adminPin = normalizePinDigits(pinInput.value.trim());
+  pinInput.value = adminPin;
+  let ok = false, serviceUnavailable = false;
   try{
     const r = await adminCall('ping');
+    if(r && r.code === 'NOT_FOUND') throw new Error(r.message || 'Admin Edge Function was not found');
     ok = r && r.ok && r.role === 'admin';
-  }catch(e){ ok = false; }
+  }catch(e){ ok = false; serviceUnavailable = true; }
   if(ok){ adminOK = true; renderAdmin(); return; }
   adminPin = '';
   const error = document.getElementById('pinErr');
-  error.textContent = t('pin_wrong');
+  error.textContent = t(serviceUnavailable?'auth_unavailable':'pin_wrong');
   error.style.display = 'block';
 }
 
