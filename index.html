@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+  (() => {
+    const cafeHashes = new Set(['#menu', '#cashier', '#admin', '#qr']);
+    const hash = window.location.hash;
+    if (hash && !cafeHashes.has(hash)) {
+      const target = new URL('https://al-fouad.vercel.app/');
+      target.search = window.location.search;
+      target.hash = hash;
+      window.location.replace(target.href);
+    }
+  })();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>كافيه الفؤاد | Cafe Al Fouad</title>
