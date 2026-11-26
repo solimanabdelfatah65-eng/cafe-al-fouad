@@ -623,6 +623,8 @@
   .table-qrcard .table-qr-title{color:#D5C4AE;font-family:'Alexandria','IBM Plex Sans Arabic',sans-serif;}
   .table-qrcard .qr-brand{color:#F5EFE6;}
   .table-qrcard .qr-instruction{color:#D5C4AE;}
+  .table-qrcard .table-db-label{color:#A88462;font-size:11px;}
+  .qr-data-error{margin:0 0 14px;}
   .table-qrcard img{border-color:rgba(168,132,98,.35);}
   .qrcard{color:#F5EFE6;background:rgba(58,36,24,.68);}
   .signature{color:#D5C4AE!important;font-family:'Cormorant Garamond','Cinzel Decorative',serif!important;font-size:14px!important;letter-spacing:.08em!important;animation:signatureGlow 3.4s ease-in-out infinite alternate;}
@@ -659,6 +661,7 @@
     .hero-badges span{padding:8px 10px;font-size:11px;}
   }
   @media(max-width:390px){.hero-badges span{padding:7px 8px;font-size:10px;}.hero-badges span:before{margin-inline-end:4px;}}
+  @media print{.qr-data-error{display:none!important;}}
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
     .reveal-ready .reveal{opacity:1!important;transform:none!important;}
@@ -717,7 +720,6 @@ const SUPABASE_URL = 'https://xniilkeiaygntssuixwd.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_1F-0FJZVT1NY9lD7mg3ZRw_kPfIK3jO';
 const SITE_URL = window.location.origin;
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const FUNCTION_URL = SUPABASE_URL + '/functions/v1/cashier';
 
 /* ============ صور الأصناف (صور حقيقية — روابط مباشرة متحقق منها) ============ */
 const PHOTOS = {
@@ -902,7 +904,8 @@ const T = {
       cat_specialty:'قهوة مختصة',cat_iced:'قهوة مثلجة',cat_tea:'شاي ومشروبات دافئة',
       cat_juice:'عصائر وسموذي',cat_milkshake:'ميلك شيك وبارد',cat_dessert:'حلويات ومخبوزات',
       cashier_title:'شاشة الكاشير',pin_h:'دخول الكاشير',pin_hint:'الرقم السري للكاشير بس',pin_btn:'دخول',pin_wrong:'الرقم السري غلط',
-      auth_unavailable:'خدمة تسجيل الدخول غير متاحة حالياً. حاول لاحقاً أو تحقق من نشر Edge Function.',
+      auth_unavailable:'خدمة التحقق غير جاهزة. طبّق إعدادات RPC في قاعدة Supabase ثم حاول مجدداً.',
+      backend_error:'تعذر تنفيذ العملية حالياً. تحقق من إعدادات RPC وصلاحيات قاعدة Supabase.',
       no_orders:'مفيش طلبات لسه... أول طلب هيظهر هنا لوحده 👇',
       st_new:'جديد',st_ready:'جاهز',btn_ready:'اتجهز ✅',btn_paid:'اتدفع 💰',egp:'ج',
       reports:'التقارير',today:'مبيعات اليوم',last_hour:'آخر ساعة',orders_count:'طلب',avg_order:'متوسط الطلب',
@@ -913,6 +916,7 @@ const T = {
       nm_ar:'الاسم بالعربي',nm_en:'الاسم بالإنجليزي',price_l:'السعر',sort_l:'ترتيب الظهور',active_l:'ظاهر',inactive_l:'مخفي',
       photo_hint:'صورة أي صنف جديد بتتختار تلقائياً من اسمه الإنجليزي 📸',
       qr_tab:'أكواد QR',qr_tables_title:'أكواد QR الترابيزات (1 إلى 7)',qr_print:'طباعة أكواد الـ QR 🖨️',
+      table_labels_unavailable:'تعذر تحميل أسماء الترابيزات؛ أكواد QR الثابتة ما زالت جاهزة.',
       qr_scan:'امسح الكود للطلب من مكانك',qr_cafe:'كافيه الفؤاد | Cafe Al Fouad',
       qr_title:'أكواد الـ QR للترابيزات',qr_hint:'اطبع الصفحة دي وقص كل كود وحطه على الترابيزة بتاعته',print:'اطبع 🖨️'},
   en:{brand_ar:'كافيه الفؤاد',foot:'Cafe Al Fouad — where coffee tells a story ☕',
@@ -930,7 +934,8 @@ const T = {
       cat_specialty:'Specialty coffee',cat_iced:'Iced coffee',cat_tea:'Tea & warm drinks',
       cat_juice:'Juices & smoothies',cat_milkshake:'Milkshakes & cold drinks',cat_dessert:'Desserts & bakery',
       cashier_title:'Cashier screen',pin_h:'Cashier login',pin_hint:'For the cashier only',pin_btn:'Log in',pin_wrong:'Wrong PIN',
-      auth_unavailable:'Login service is currently unavailable. Try again later or check the deployed Edge Function.',
+      auth_unavailable:'PIN verification is not configured. Apply the Supabase RPC setup, then try again.',
+      backend_error:'This operation could not be completed. Check the Supabase RPC setup and database permissions.',
       no_orders:'No orders yet... the first one will appear here by itself 👇',
       st_new:'New',st_ready:'Ready',btn_ready:'Ready ✅',btn_paid:'Paid 💰',egp:'EGP',
       reports:'Reports',today:'Today\'s sales',last_hour:'Last hour',orders_count:'orders',avg_order:'Average order',
@@ -941,6 +946,7 @@ const T = {
       nm_ar:'Arabic name',nm_en:'English name',price_l:'Price',sort_l:'Sort order',active_l:'Visible',inactive_l:'Hidden',
       photo_hint:'A new item\'s photo is picked automatically from its English name 📸',
       qr_tab:'Table QR codes',qr_tables_title:'Table QR Codes (1 to 7)',qr_print:'Print table QR codes 🖨️',
+      table_labels_unavailable:'Table labels could not load; the fixed QR codes are still ready.',
       qr_scan:'Scan the code to order from your table',qr_cafe:'كافيه الفؤاد | Cafe Al Fouad',
       qr_title:'Table QR codes',qr_hint:'Print this page, cut each code and place it on its table',print:'Print 🖨️'}
 };
@@ -950,8 +956,9 @@ function tableQRHTML(){
     const number = i + 1;
     const url = window.location.origin + '/?table=' + number;
     const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&format=png&data=' + encodeURIComponent(url);
-    return `<article class="table-qrcard">
+    return `<article class="table-qrcard" data-table-number="${number}">
       <h3 class="table-qr-title">${t('table_no')} ${number}</h3>
+      <small class="table-db-label" hidden></small>
       <img src="${qr}" alt="${t('table_no')} ${number} QR" onerror="imgFallback(this)">
       <strong class="qr-brand">${t('qr_cafe')}</strong>
       <span class="qr-instruction">${t('qr_scan')}</span>
@@ -962,8 +969,39 @@ function tableQRHTML(){
       <h2>${t('qr_tables_title')}</h2>
       <button class="cta" type="button" onclick="window.print()">${t('qr_print')}</button>
     </div>
+    <div class="err qr-data-error" id="qrTableError" role="status"></div>
     <div class="table-qr-grid">${cards}</div>
   </section>`;
+}
+
+async function applyTableLabels(root){
+  const cards = root.querySelectorAll('.table-qrcard[data-table-number]');
+  if(!cards.length) return;
+  const errorBox = root.querySelector('#qrTableError');
+  try{
+    const {data,error} = await sb.from('cafe_tables')
+      .select('table_number,label_ar,label_en')
+      .order('table_number');
+    if(error) throw error;
+    const tables = new Map((data || []).map(table=>[Number(table.table_number),table]));
+    cards.forEach(card=>{
+      const number = Number(card.dataset.tableNumber);
+      const table = tables.get(number);
+      const label = table && (lang==='ar' ? table.label_ar : table.label_en);
+      const standard = t('table_no') + ' ' + number;
+      const labelElement = card.querySelector('.table-db-label');
+      if(labelElement && label && label.trim() && label.trim() !== standard){
+        labelElement.textContent = label.trim();
+        labelElement.hidden = false;
+      }
+    });
+    if(errorBox) errorBox.style.display = 'none';
+  }catch(error){
+    if(errorBox){
+      errorBox.textContent = t('table_labels_unavailable');
+      errorBox.style.display = 'block';
+    }
+  }
 }
 function toggleLang(){
   lang = lang==='ar' ? 'en' : 'ar';
@@ -1338,13 +1376,19 @@ function playOrderAlert(){
   oscillator.stop(now + 0.29);
 }
 
-async function cashierCall(action, extra){
-  const res = await fetch(FUNCTION_URL, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(Object.assign({pin: cashierPin, action: action}, extra || {}))
+async function cafeCall(pin, action, extra){
+  const {data, error} = await sb.rpc('cafe_api', {
+    p_pin: pin,
+    p_action: action,
+    p_payload: extra || {}
   });
-  return res.json();
+  if(error) throw error;
+  if(!data || typeof data !== 'object') throw new Error('Invalid response from cafe_api');
+  return data;
+}
+
+async function cashierCall(action, extra){
+  return cafeCall(cashierPin, action, extra);
 }
 
 function normalizePinDigits(value){
@@ -1388,9 +1432,11 @@ function renderCashier(){
       <div class="cbtns"><button class="chipbtn" onclick="loadOrders()">🔄</button></div>
     </div>
     <div class="livehint">${t('live_hint')}</div>
+    <div class="err" id="cashierError"></div>
     <div id="ordersList"><div class="empty">${t('no_orders')}</div></div>
     ${tableQRHTML()}
   </div>`;
+  applyTableLabels(app);
   loadOrders();
   startPolling();
   initScrollReveal(app);
@@ -1405,8 +1451,7 @@ async function tryPin(){
   let ok = false, serviceUnavailable = false;
   try{
     const r = await cashierCall('ping');
-    if(r && r.code === 'NOT_FOUND') throw new Error(r.message || 'Cashier Edge Function was not found');
-    ok = r && r.ok;
+    ok = r && r.ok && r.role === 'cashier';
   }catch(e){ ok = false; serviceUnavailable = true; }
   if(ok){ cashierOK = true; renderCashier(); return; }
   cashierPin = '';
@@ -1420,8 +1465,18 @@ function stopPolling(){ if(pollTimer){ clearInterval(pollTimer); pollTimer = nul
 
 async function loadOrders(){
   let r;
-  try{ r = await cashierCall('orders'); }catch(e){ return; }
-  if(!r || !r.orders) return;
+  try{ r = await cashierCall('orders'); }
+  catch(e){
+    const errorBox = document.getElementById('cashierError');
+    if(errorBox){ errorBox.textContent = t('backend_error'); errorBox.style.display = 'block'; }
+    return;
+  }
+  const errorBox = document.getElementById('cashierError');
+  if(errorBox) errorBox.style.display = 'none';
+  if(!r || !r.ok || !Array.isArray(r.orders)){
+    if(errorBox){ errorBox.textContent = t('backend_error'); errorBox.style.display = 'block'; }
+    return;
+  }
   const items = r.items || [];
   const fresh = {};
   const hasNewOrders = hasLoadedOrders && r.orders.some(o=>!prevOrderIds.has(o.id));
@@ -1438,20 +1493,34 @@ async function loadOrders(){
 }
 
 async function setStatus(id, status){
-  await cashierCall('set_status', {id: id, status: status});
-  loadOrders();
+  try{
+    const result = await cashierCall('set_status', {id: id, status: status});
+    if(!result || !result.ok) throw new Error('Order status update was rejected');
+    loadOrders();
+  }catch(e){
+    const errorBox = document.getElementById('cashierError');
+    if(errorBox){ errorBox.textContent = t('backend_error'); errorBox.style.display = 'block'; }
+  }
 }
 
 /* ============ لوحة الأدمن ============ */
 let adminOK = false, adminPin = '', adminView = 'report', adminMenu = [];
 
 async function adminCall(action, extra){
-  const res = await fetch(FUNCTION_URL, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(Object.assign({pin: adminPin, action: action}, extra || {}))
-  });
-  return res.json();
+  return cafeCall(adminPin, action, extra);
+}
+
+function showAdminError(){
+  const host = document.querySelector('#modal.open .mcard') || document.getElementById('adminBody');
+  if(!host) return;
+  let error = host.querySelector('.backend-error');
+  if(!error){
+    error = document.createElement('div');
+    error.className = 'err backend-error';
+    host.prepend(error);
+  }
+  error.textContent = t('backend_error');
+  error.style.display = 'block';
 }
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1496,6 +1565,7 @@ function renderAdminQR(){
   const body = document.getElementById('adminBody');
   if(!body) return;
   body.innerHTML = tableQRHTML();
+  applyTableLabels(body);
   initScrollReveal(body);
 }
 
@@ -1506,7 +1576,6 @@ async function tryAdminPin(){
   let ok = false, serviceUnavailable = false;
   try{
     const r = await adminCall('ping');
-    if(r && r.code === 'NOT_FOUND') throw new Error(r.message || 'Admin Edge Function was not found');
     ok = r && r.ok && r.role === 'admin';
   }catch(e){ ok = false; serviceUnavailable = true; }
   if(ok){ adminOK = true; renderAdmin(); return; }
@@ -1521,9 +1590,13 @@ async function renderReport(){
   if(!body) return;
   body.innerHTML = `<div class="center"><p>${t('rep_loading')}</p></div>`;
   let report;
-  try{ report = await adminCall('report'); }catch(e){ report = null; }
+  try{ report = await adminCall('report'); }
+  catch(e){
+    body.innerHTML = `<div class="center"><p>${t('backend_error')}</p></div>`;
+    return;
+  }
   if(!report || !report.today){
-    body.innerHTML = `<div class="center"><p>${t('rep_err')}</p></div>`;
+    body.innerHTML = `<div class="center"><p>${t('backend_error')}</p></div>`;
     return;
   }
   const tables = Object.entries(report.by_table || {}).sort((a,b)=> b[1].total - a[1].total);
@@ -1553,9 +1626,13 @@ async function renderMenuAdmin(){
   if(!body) return;
   body.innerHTML = `<div class="center"><p>${t('menu_loading')}</p></div>`;
   let response;
-  try{ response = await adminCall('menu_list'); }catch(e){ response = null; }
-  if(!response || !response.items){
-    body.innerHTML = `<div class="center"><p>${t('rep_err')}</p></div>`;
+  try{ response = await adminCall('menu_list'); }
+  catch(e){
+    body.innerHTML = `<div class="center"><p>${t('backend_error')}</p></div>`;
+    return;
+  }
+  if(!response || !response.ok || !Array.isArray(response.items)){
+    body.innerHTML = `<div class="center"><p>${t('backend_error')}</p></div>`;
     return;
   }
   adminMenu = response.items;
@@ -1603,14 +1680,26 @@ async function menuSave(id){
   };
   if(!item.name_ar || !item.name_en) return;
   if(id) item.id = id;
-  await adminCall('menu_save', {item: item});
+  try{
+    const result = await adminCall('menu_save', {item: item});
+    if(!result || !result.ok) throw new Error('Menu update was rejected');
+  }catch(e){
+    showAdminError();
+    return;
+  }
   closeModal(true);
   renderMenuAdmin();
 }
 
 async function menuDelete(id){
   if(!confirm(t('del_confirm'))) return;
-  await adminCall('menu_delete', {id: id});
+  try{
+    const result = await adminCall('menu_delete', {id: id});
+    if(!result || !result.ok) throw new Error('Menu deletion was rejected');
+  }catch(e){
+    showAdminError();
+    return;
+  }
   renderMenuAdmin();
 }
 
@@ -1650,6 +1739,7 @@ async function renderQR(){
   document.getElementById('cartbar').classList.remove('show');
   const app = document.getElementById('app');
   app.innerHTML = tableQRHTML();
+  await applyTableLabels(app);
   initScrollReveal(app);
 }
 
