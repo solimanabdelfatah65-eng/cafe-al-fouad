@@ -76,6 +76,25 @@
   .menu{max-width:1000px; margin:0 auto; padding:26px 22px 130px;}
   .menu h2{font-size:26px; font-weight:800; color:var(--ink); margin-bottom:4px; animation:fadeUp .6s both;}
   .menu .sub{color:var(--dark); font-size:13px; letter-spacing:2px; margin-bottom:20px; animation:fadeUp .6s .1s both;}
+  .menu-tools{margin:0 0 22px;}
+  .searchbox{position:relative;max-width:720px;margin:0 auto 14px;}
+  .searchbox:focus-within{filter:drop-shadow(0 5px 13px rgba(198,151,99,.13));}
+  .searchbox input{width:100%;height:54px;padding:10px 48px;border:1px solid rgba(198,151,99,.32);border-radius:18px;background:rgba(255,253,249,.78);backdrop-filter:blur(14px);color:var(--ink);font:600 15px 'Cairo',sans-serif;outline:none;box-shadow:0 8px 24px rgba(28,18,13,.05);transition:border-color .2s,box-shadow .2s;}
+  .searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(198,151,99,.12),0 8px 24px rgba(28,18,13,.05);}
+  .searchbox input::placeholder{color:#927e6d;font-weight:400;}
+  .search-icon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#8a623e;pointer-events:none;}
+  .search-clear{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(198,151,99,.15);color:var(--dark);font:700 22px/1 'Cairo',sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,background .2s,transform .2s;}
+  .search-clear.visible{opacity:1;visibility:visible;}
+  .search-clear:hover{background:rgba(198,151,99,.28);transform:translateY(-50%) scale(1.06);}
+  .category-pills{display:flex;align-items:center;gap:9px;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:thin;scrollbar-color:rgba(198,151,99,.55) transparent;-webkit-overflow-scrolling:touch;}
+  .category-pill{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:7px 14px;border:1px solid rgba(198,151,99,.27);border-radius:999px;background:rgba(255,253,249,.62);backdrop-filter:blur(12px);color:#67472d;font:700 13px 'Cairo',sans-serif;cursor:pointer;white-space:nowrap;transition:color .22s,background .22s,border-color .22s,box-shadow .22s,transform .22s;}
+  .category-pill:hover{transform:translateY(-2px);border-color:rgba(198,151,99,.6);background:rgba(255,253,249,.92);}
+  .category-pill.active{color:#fff;background:linear-gradient(135deg,#3b281d,#1c120d);border-color:transparent;box-shadow:0 6px 16px rgba(28,18,13,.17);}
+  .category-count{min-width:21px;height:21px;padding:1px 6px;border-radius:999px;background:rgba(198,151,99,.17);color:#79532f;font-size:11px;line-height:19px;text-align:center;font-variant-numeric:tabular-nums;}
+  .category-pill.active .category-count{background:rgba(255,255,255,.16);color:#f1d2aa;}
+  .menu-empty{grid-column:1/-1;padding:42px 18px;border:1px dashed rgba(198,151,99,.36);border-radius:20px;background:rgba(255,253,249,.55);text-align:center;color:var(--muted);}
+  .menu-empty p{margin-bottom:13px;line-height:1.8;}
+  .show-all-btn{border:0;background:transparent;color:#79532f;font:800 14px 'Cairo',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
   .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;}
   .card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:12px;
         display:flex; flex-direction:column; gap:12px; cursor:pointer;
@@ -279,6 +298,10 @@
   @media (max-width:720px){
     .hero{padding:36px 22px 28px;gap:20px;}
     .hero .art img{max-width:270px;}
+    .searchbox{margin-bottom:10px;}
+    .searchbox input{height:50px;border-radius:16px;font-size:14px;}
+    .category-pills{gap:7px;}
+    .category-pill{min-height:38px;padding:6px 11px;font-size:12px;}
     .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
     .card{padding:10px;border-radius:19px;gap:11px;}
     .cimg{aspect-ratio:1.12;border-radius:13px;}
@@ -403,6 +426,10 @@ const T = {
       sent_h:'طلبك وصل ✅',sent_p:'الكاشير شاف طلبك دلوقتي وهيجهزه. ممكن تطلب حاجة تانية في أي وقت.',
       again:'اطلب حاجة تانية',bad_table:'الرابط ده مش مظبوط. صور الـ QR اللي على الترابيزة من تاني.',
       menu_loading:'بنجهز المنيو...',no_menu:'المنيو مش متاح دلوقتي. جرب تاني بعد شوية.',
+      search_placeholder:'ابحث عن صنف بالعربي أو الإنجليزي...',search_empty:'مش لاقيين أصناف مطابقة. جرّب كلمة تانية أو امسح الفلاتر.',
+      show_all:'عرض الكل',cat_all:'الكل',cat_turkish:'قهوة تركي وشرقي',cat_espresso:'إسبريسو وساخن',
+      cat_specialty:'قهوة مختصة',cat_iced:'قهوة مثلجة',cat_tea:'شاي ومشروبات دافئة',
+      cat_juice:'عصائر وسموذي',cat_milkshake:'ميلك شيك وبارد',cat_dessert:'حلويات ومخبوزات',
       cashier_title:'شاشة الكاشير',pin_h:'دخول الكاشير',pin_hint:'الرقم السري للكاشير بس',pin_btn:'دخول',pin_wrong:'الرقم السري غلط',
       no_orders:'مفيش طلبات لسه... أول طلب هيظهر هنا لوحده 👇',
       st_new:'جديد',st_ready:'جاهز',btn_ready:'اتجهز ✅',btn_paid:'اتدفع 💰',egp:'ج',
@@ -424,6 +451,10 @@ const T = {
       sent_h:'Order received ✅',sent_p:'The cashier can see your order now and will prepare it. You can order more anytime.',
       again:'Order more',bad_table:'This link is not valid. Scan the QR code on your table again.',
       menu_loading:'Loading the menu...',no_menu:'Menu is not available right now. Try again in a bit.',
+      search_placeholder:'Search items in Arabic or English...',search_empty:'No matching items. Try another search or clear the filters.',
+      show_all:'Show all',cat_all:'All',cat_turkish:'Turkish & Oriental coffee',cat_espresso:'Espresso & hot drinks',
+      cat_specialty:'Specialty coffee',cat_iced:'Iced coffee',cat_tea:'Tea & warm drinks',
+      cat_juice:'Juices & smoothies',cat_milkshake:'Milkshakes & cold drinks',cat_dessert:'Desserts & bakery',
       cashier_title:'Cashier screen',pin_h:'Cashier login',pin_hint:'For the cashier only',pin_btn:'Log in',pin_wrong:'Wrong PIN',
       no_orders:'No orders yet... the first one will appear here by itself 👇',
       st_new:'New',st_ready:'Ready',btn_ready:'Ready ✅',btn_paid:'Paid 💰',egp:'EGP',
@@ -503,7 +534,59 @@ function route(){
 window.addEventListener('hashchange', route);
 
 /* ============ صفحة الزبون ============ */
-let MENU = [], CART = {}, TABLE = null;
+const MENU_CATEGORIES = [
+  {id:'all',label:'cat_all'},
+  {id:'turkish',label:'cat_turkish'},
+  {id:'espresso',label:'cat_espresso'},
+  {id:'specialty',label:'cat_specialty'},
+  {id:'iced',label:'cat_iced'},
+  {id:'tea',label:'cat_tea'},
+  {id:'juice',label:'cat_juice'},
+  {id:'milkshake',label:'cat_milkshake'},
+  {id:'dessert',label:'cat_dessert'}
+];
+let MENU = [], CART = {}, TABLE = null, activeCategory = 'all', menuSearch = '';
+
+function normalizeMenuText(value){
+  return String(value || '').toLocaleLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g,'')
+    .replace(/[أإآ]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .trim();
+}
+
+function inferMenuCategory(item){
+  const name = normalizeMenuText((item.name_ar || '') + ' ' + (item.name_en || ''));
+  const has = (...terms)=>terms.some(term=>name.includes(normalizeMenuText(term)));
+  if(has('dessert','croissant','cake','cookie','cheesecake','donut','brownie','crepe','waffle','nutella','حلويات','مخبوزات','كرواسون','كيك','كوكيز','دونات','براوني','كريب','وافل','نوتيلا')) return 'dessert';
+  if(has('milkshake','milk shake','shake','ميلك شيك','ميلكشيك','شيك')) return 'milkshake';
+  if(has('specialty','speciality','v60','chemex','pour over','قهوة مختصة','قهوة مختصه','كيمكس')) return 'specialty';
+  if(has('turkish','oriental','قهوة تركي','تركي','شرقي')) return 'turkish';
+  if(has('iced','ice coffee','cold brew','frappe','frappe','مثلج','مثلجة','بارد','باردة')) return 'iced';
+  if(has('juice','smoothie','عصير','سموذي','مانجو')) return 'juice';
+  if(has('tea','شاي','كرك','اعشاب','أعشاب')) return 'tea';
+  return 'espresso';
+}
+
+function menuCategory(item){
+  const raw = normalizeMenuText(item.category);
+  const key = raw.replace(/[^a-z0-9\u0600-\u06FF]/g,'');
+  const aliases = {
+    turkish:'turkish',oriental:'turkish',turkishcoffee:'turkish',قهوةتركي:'turkish',تركي:'turkish',شرقي:'turkish',
+    espresso:'espresso',coffee:'espresso',hot:'espresso',hotdrinks:'espresso',قهوةساخنة:'espresso',ساخن:'espresso',اسبريسو:'espresso',اسبرسو:'espresso',
+    specialty:'specialty',speciality:'specialty',specialtycoffee:'specialty',قهوةمختصة:'specialty',قهوةمختصه:'specialty',
+    iced:'iced',icedcoffee:'iced',cold:'iced',coldcoffee:'iced',قهوةمثلجة:'iced',قهوةمثلجه:'iced',مثلج:'iced',
+    tea:'tea',warm:'tea',warmdrinks:'tea',شاي:'tea',مشروباتدافئة:'tea',مشروباتدافئه:'tea',
+    juice:'juice',smoothie:'juice',juices:'juice',عصائر:'juice',سموذي:'juice',
+    milkshake:'milkshake',shake:'milkshake',coldbeverages:'milkshake',ميلكشيك:'milkshake',بارد:'milkshake',
+    dessert:'dessert',bakery:'dessert',sweets:'dessert',حلويات:'dessert',مخبوزات:'dessert'
+  };
+  if(aliases[key]) return aliases[key];
+  if(MENU_CATEGORIES.some(category=>category.id===key)) return key;
+  return inferMenuCategory({name_ar:String(item.category || '')+' '+(item.name_ar || ''),name_en:item.name_en});
+}
 
 async function renderCustomer(){
   stopPolling();
@@ -524,7 +607,7 @@ async function renderCustomer(){
     document.querySelector('.menu').innerHTML = `<h2>${t('menu_h')}</h2><div class="sub">${t('menu_sub')}</div><div class="center"><p>${t('no_menu')}</p></div>`;
     return;
   }
-  MENU = data; CART = {};
+  MENU = data; CART = {}; activeCategory = 'all'; menuSearch = '';
   drawMenu();
 }
 
@@ -542,8 +625,27 @@ function heroHTML(){
 
 function drawMenu(){
   const sec = document.querySelector('.menu');
-  let html = `<h2>${t('menu_h')}</h2><div class="sub">${t('menu_sub')}</div><div class="err" id="errBox"></div><div class="cards">`;
-  MENU.forEach((m, i)=>{
+  const query = normalizeMenuText(menuSearch);
+  const filtered = MENU.filter(item=>{
+    const categoryMatches = activeCategory === 'all' || menuCategory(item) === activeCategory;
+    const names = normalizeMenuText((item.name_ar || '') + ' ' + (item.name_en || ''));
+    return categoryMatches && (!query || names.includes(query));
+  });
+  const controls = `<div class="menu-tools">
+    <div class="searchbox" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="menuSearch" type="search" value="${esc(menuSearch)}" placeholder="${t('search_placeholder')}" aria-label="${t('search_placeholder')}" oninput="setMenuSearch(this.value)">
+      <button class="search-clear ${menuSearch ? 'visible' : ''}" type="button" aria-label="${lang==='ar'?'مسح البحث':'Clear search'}" onclick="clearMenuSearch()">×</button>
+    </div>
+    <div class="category-pills" role="group" aria-label="${t('menu_h')}">
+      ${MENU_CATEGORIES.map(category=>{
+        const count = category.id === 'all' ? MENU.length : MENU.filter(item=>menuCategory(item)===category.id).length;
+        return `<button type="button" class="category-pill ${activeCategory===category.id?'active':''}" aria-pressed="${activeCategory===category.id}" onclick="setMenuCategory('${category.id}')">${t(category.label)}<span class="category-count">${count}</span></button>`;
+      }).join('')}
+    </div>
+  </div>`;
+  let html = `<h2>${t('menu_h')}</h2><div class="sub">${t('menu_sub')}</div>${controls}<div class="err" id="errBox"></div><div class="cards">`;
+  filtered.forEach((m, i)=>{
     const nm = lang==='ar' ? m.name_ar : m.name_en;
     const alt = lang==='ar' ? m.name_en : m.name_ar;
     html += `<div class="card" style="--i:${i}" onclick="openModal(${m.id})">
@@ -559,9 +661,42 @@ function drawMenu(){
       </div>
     </div>`;
   });
+  if(!filtered.length){
+    html += `<div class="menu-empty"><p>${t('search_empty')}</p><button type="button" class="show-all-btn" onclick="clearMenuFilters()">${t('show_all')}</button></div>`;
+  }
   sec.innerHTML = html + '</div>';
   refreshCart();
   initScrollReveal(document.getElementById('app'));
+}
+
+function setMenuSearch(value){
+  const inputPosition = document.getElementById('menuSearch')?.selectionStart;
+  menuSearch = value;
+  drawMenu();
+  const input = document.getElementById('menuSearch');
+  if(input){
+    input.focus();
+    const position = inputPosition === null || inputPosition === undefined ? input.value.length : inputPosition;
+    input.setSelectionRange(position,position);
+  }
+}
+
+function clearMenuSearch(){
+  menuSearch = '';
+  drawMenu();
+  document.getElementById('menuSearch')?.focus();
+}
+
+function setMenuCategory(category){
+  if(!MENU_CATEGORIES.some(item=>item.id===category)) return;
+  activeCategory = category;
+  drawMenu();
+}
+
+function clearMenuFilters(){
+  activeCategory = 'all';
+  menuSearch = '';
+  drawMenu();
 }
 
 function bump(id){
