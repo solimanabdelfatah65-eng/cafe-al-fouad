@@ -149,7 +149,9 @@
   .order.newflash{animation:fadeUp .4s both, pulseNew 1.6s 3;}
   .order.ready{border-right-color:var(--green); opacity:.8;}
   .order .head{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
-  .order .tnum{font-weight:800; font-size:19px; color:var(--ink);}
+  .order .tnum{display:inline-flex;align-items:center;font-weight:800;font-size:clamp(19px,4vw,25px);color:#fff;background:linear-gradient(135deg,#9b6036,#633719);padding:7px 16px;border-radius:14px;box-shadow:0 6px 16px rgba(99,55,25,.22);}
+  .order.newflash .tnum{animation:tableAlert .8s ease-in-out 3;}
+  @keyframes tableAlert{0%,100%{transform:scale(1);box-shadow:0 6px 16px rgba(99,55,25,.22);}50%{transform:scale(1.08);box-shadow:0 0 0 7px rgba(198,151,99,.25),0 10px 24px rgba(99,55,25,.3);}}
   .order .time{color:var(--muted); font-size:13px;}
   .badge{font-size:12px; padding:3px 12px; border-radius:14px; background:var(--ink); color:var(--bg); font-weight:800;}
   .badge.ready{background:var(--green);}
@@ -168,6 +170,15 @@
   .qrcard{background:#fff; color:#1A120E; border:1px solid var(--line); border-radius:14px; padding:14px; text-align:center; animation:fadeUp .5s both; animation-delay:calc(var(--i,0) * 60ms);}
   .qrcard img{width:100%; max-width:190px;}
   .qrcard .t{font-weight:800; margin-top:8px;}
+  .table-qr-section{margin:28px 0 0;padding:20px;border:1px solid rgba(198,151,99,.27);border-radius:22px;background:rgba(255,253,249,.7);box-shadow:0 12px 32px rgba(28,18,13,.06);}
+  .qrpanel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .qrpanel-head h2{color:var(--ink);font-size:clamp(19px,3vw,25px);}
+  .table-qr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto;}
+  .table-qrcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;background:linear-gradient(150deg,#fff,#fbf7f0);border:1px solid rgba(198,151,99,.3);border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(28,18,13,.06);}
+  .table-qrcard .table-qr-title{color:#714522;font-size:clamp(16px,2.4vw,21px);font-weight:800;}
+  .table-qrcard img{width:min(100%,190px);aspect-ratio:1;object-fit:contain;padding:7px;background:#fff;border:1px solid #eee6da;}
+  .table-qrcard .qr-brand{font-weight:800;color:var(--ink);font-size:13px;}
+  .table-qrcard .qr-instruction{color:var(--muted);font-size:12px;}
   /* Modern luxury finish */
   body{background:radial-gradient(ellipse at 82% 0%,rgba(198,151,99,.13),transparent 34%),var(--bg);}
   nav{background:rgba(255,253,249,.82);backdrop-filter:blur(18px);border-color:rgba(198,151,99,.24);box-shadow:0 8px 30px rgba(28,18,13,.05);}
@@ -280,12 +291,27 @@
     .cartbar .total{font-size:15px;}
   }
   @media (max-width:380px){.cards{grid-template-columns:1fr;}.cimg{aspect-ratio:1.5;}}
+  @media (max-width:620px){.table-qr-section{padding:14px;}.table-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.table-qrcard{padding:12px 8px;}.table-qrcard img{max-width:150px;}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;}
     .reveal-ready .reveal{opacity:1!important;transform:none!important;transition:none!important;}
   }
-  @media print{nav,.noprint,footer{display:none !important;}body{background:#fff;}.qrcard{break-inside:avoid;animation:none;box-shadow:none;}.reveal-ready .reveal{opacity:1;transform:none;}}
+  @media print{
+    @page{size:A4 portrait;margin:12mm;}
+    body{background:#fff!important;}
+    body *{visibility:hidden!important;}
+    #qrPrintArea,#qrPrintArea *{visibility:visible!important;}
+    #qrPrintArea{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;}
+    #qrPrintArea .qrpanel-head{display:none!important;}
+    #qrPrintArea .table-qr-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7mm!important;max-width:none!important;margin:0!important;padding:0!important;}
+    #qrPrintArea .table-qrcard{break-inside:avoid;min-height:77mm;padding:5mm 3mm;border:1px dashed #9a8066;border-radius:3mm;box-shadow:none;animation:none!important;background:#fff!important;}
+    #qrPrintArea .table-qrcard .table-qr-title{font-size:17pt;}
+    #qrPrintArea .table-qrcard img{width:38mm;max-width:100%;padding:1mm;}
+    #qrPrintArea .table-qrcard .qr-brand{font-size:10pt;}
+    #qrPrintArea .table-qrcard .qr-instruction{font-size:9pt;}
+    .reveal-ready .reveal{opacity:1;transform:none;}
+  }
 </style>
 </head>
 <body>
@@ -347,7 +373,7 @@ let revealObserver = null;
 function initScrollReveal(root){
   if(!('IntersectionObserver' in window)) return;
   if(revealObserver) revealObserver.disconnect();
-  const targets = root.querySelectorAll('.hero,.menu,.card,.pinbox,.order,.qrcard,.repcard,.repsec');
+  const targets = root.querySelectorAll('.hero,.menu,.card,.pinbox,.order,.qrcard,.table-qrcard,.repcard,.repsec');
   if(!targets.length) return;
   const observer = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
@@ -373,7 +399,7 @@ const T = {
       eyebrow:'تجربة قهوة فاخرة',hero_a:'قهوة',hero_b:'ورا العادي',
       hero_p:'بنات مختارة بعناية، تحميص على مزاجنا، وطلبك يوصل للكاشير في ثانية من موبايلك وانت قاعد على الترابيزة.',
       cta:'استكشف المنيو',menu_h:'المنيو',menu_sub:'دوس على أي صنف تشوفه',
-      table:'ترابيزة',total:'الإجمالي',place_order:'اطلب دلوقتي',add:'ضيف للطلب',
+      table:'ترابيزة',table_no:'ترابيزة رقم',your_table:'أنت الآن على ترابيزة رقم',total:'الإجمالي',place_order:'اطلب دلوقتي',add:'ضيف للطلب',
       sent_h:'طلبك وصل ✅',sent_p:'الكاشير شاف طلبك دلوقتي وهيجهزه. ممكن تطلب حاجة تانية في أي وقت.',
       again:'اطلب حاجة تانية',bad_table:'الرابط ده مش مظبوط. صور الـ QR اللي على الترابيزة من تاني.',
       menu_loading:'بنجهز المنيو...',no_menu:'المنيو مش متاح دلوقتي. جرب تاني بعد شوية.',
@@ -387,12 +413,14 @@ const T = {
       menu_tab:'المنيو',add_item:'ضيف صنف جديد',edit:'تعديل',save:'حفظ',del_confirm:'متأكد إنك عاوز تحذف الصنف ده؟',
       nm_ar:'الاسم بالعربي',nm_en:'الاسم بالإنجليزي',price_l:'السعر',sort_l:'ترتيب الظهور',active_l:'ظاهر',inactive_l:'مخفي',
       photo_hint:'صورة أي صنف جديد بتتختار تلقائياً من اسمه الإنجليزي 📸',
+      qr_tab:'أكواد QR',qr_tables_title:'أكواد QR الترابيزات (1 إلى 7)',qr_print:'طباعة أكواد الـ QR 🖨️',
+      qr_scan:'امسح الكود للطلب من مكانك',qr_cafe:'كافيه الفؤاد | Cafe Al Fouad',
       qr_title:'أكواد الـ QR للترابيزات',qr_hint:'اطبع الصفحة دي وقص كل كود وحطه على الترابيزة بتاعته',print:'اطبع 🖨️'},
   en:{brand_ar:'كافيه الفؤاد',foot:'Cafe Al Fouad — where coffee tells a story ☕',
       eyebrow:'A PREMIUM COFFEE EXPERIENCE',hero_a:'Coffee',hero_b:'Beyond Ordinary',
       hero_p:'Carefully selected beans, roasted our way, and your order reaches the cashier in a second, right from your phone at the table.',
       cta:'Explore the menu',menu_h:'Our Menu',menu_sub:'Tap any item to see it',
-      table:'Table',total:'Total',place_order:'Place order',add:'Add to order',
+      table:'Table',table_no:'Table No.',your_table:'You are now at table',total:'Total',place_order:'Place order',add:'Add to order',
       sent_h:'Order received ✅',sent_p:'The cashier can see your order now and will prepare it. You can order more anytime.',
       again:'Order more',bad_table:'This link is not valid. Scan the QR code on your table again.',
       menu_loading:'Loading the menu...',no_menu:'Menu is not available right now. Try again in a bit.',
@@ -406,9 +434,31 @@ const T = {
       menu_tab:'Menu',add_item:'Add new item',edit:'Edit',save:'Save',del_confirm:'Sure you want to delete this item?',
       nm_ar:'Arabic name',nm_en:'English name',price_l:'Price',sort_l:'Sort order',active_l:'Visible',inactive_l:'Hidden',
       photo_hint:'A new item\'s photo is picked automatically from its English name 📸',
+      qr_tab:'Table QR codes',qr_tables_title:'Table QR Codes (1 to 7)',qr_print:'Print table QR codes 🖨️',
+      qr_scan:'Scan the code to order from your table',qr_cafe:'كافيه الفؤاد | Cafe Al Fouad',
       qr_title:'Table QR codes',qr_hint:'Print this page, cut each code and place it on its table',print:'Print 🖨️'}
 };
 function t(k){return T[lang][k]||k;}
+function tableQRHTML(){
+  const cards = Array.from({length:7},(_,i)=>{
+    const number = i + 1;
+    const url = window.location.origin + '/?table=' + number;
+    const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&format=png&data=' + encodeURIComponent(url);
+    return `<article class="table-qrcard">
+      <h3 class="table-qr-title">${t('table_no')} ${number}</h3>
+      <img src="${qr}" alt="${t('table_no')} ${number} QR" onerror="imgFallback(this)">
+      <strong class="qr-brand">${t('qr_cafe')}</strong>
+      <span class="qr-instruction">${t('qr_scan')}</span>
+    </article>`;
+  }).join('');
+  return `<section class="table-qr-section" id="qrPrintArea">
+    <div class="qrpanel-head">
+      <h2>${t('qr_tables_title')}</h2>
+      <button class="cta" type="button" onclick="window.print()">${t('qr_print')}</button>
+    </div>
+    <div class="table-qr-grid">${cards}</div>
+  </section>`;
+}
 function toggleLang(){
   lang = lang==='ar' ? 'en' : 'ar';
   document.documentElement.lang = lang;
@@ -436,7 +486,10 @@ function itemType(m){
   if(s.includes('croissant')) return 'croissant';
   return 'coffee';
 }
-function photoOf(m){ return PHOTOS[itemType(m)] || HERO_IMG; }
+function photoOf(m){
+  if(typeof m.image_url === 'string' && m.image_url.trim()) return m.image_url.trim();
+  return PHOTOS[itemType(m)] || HERO_IMG;
+}
 
 /* ============ التوجيه ============ */
 function route(){
@@ -459,7 +512,7 @@ async function renderCustomer(){
   const params = new URLSearchParams(location.search);
   TABLE = parseInt(params.get('table'));
   const pill = document.getElementById('tablePill');
-  if(TABLE >= 1){ pill.style.display=''; pill.textContent = t('table') + ' ' + TABLE; }
+  if(TABLE >= 1){ pill.style.display=''; pill.textContent = t('your_table') + ' ' + TABLE; }
   else pill.style.display='none';
   if(!TABLE || TABLE < 1){
     app.innerHTML = `<div class="center"><h2>⚠️</h2><p>${t('bad_table')}</p></div>`;
@@ -605,6 +658,31 @@ async function placeOrder(){
 
 /* ============ شاشة الكاشير ============ */
 let cashierOK = false, cashierPin = '', liveOrders = {}, prevOrderIds = new Set(), pollTimer = null;
+let hasLoadedOrders = false, alertAudioContext = null;
+
+function unlockOrderAudio(){
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContextClass) return;
+  if(!alertAudioContext) alertAudioContext = new AudioContextClass();
+  if(alertAudioContext.state === 'suspended') alertAudioContext.resume().catch(()=>{});
+}
+
+function playOrderAlert(){
+  if(!alertAudioContext || alertAudioContext.state !== 'running') return;
+  const now = alertAudioContext.currentTime;
+  const oscillator = alertAudioContext.createOscillator();
+  const gain = alertAudioContext.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(740, now);
+  oscillator.frequency.setValueAtTime(880, now + 0.11);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.14, now + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+  oscillator.connect(gain);
+  gain.connect(alertAudioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.29);
+}
 
 async function cashierCall(action, extra){
   const res = await fetch(FUNCTION_URL, {
@@ -638,6 +716,7 @@ function renderCashier(){
     </div>
     <div class="livehint">${t('live_hint')}</div>
     <div id="ordersList"><div class="empty">${t('no_orders')}</div></div>
+    ${tableQRHTML()}
   </div>`;
   loadOrders();
   startPolling();
@@ -645,6 +724,7 @@ function renderCashier(){
 }
 
 async function tryPin(){
+  unlockOrderAudio();
   const v = document.getElementById('pinIn').value.trim();
   cashierPin = v;
   let ok = false;
@@ -668,14 +748,17 @@ async function loadOrders(){
   if(!r || !r.orders) return;
   const items = r.items || [];
   const fresh = {};
+  const hasNewOrders = hasLoadedOrders && r.orders.some(o=>!prevOrderIds.has(o.id));
   for(const o of r.orders){
     o._items = items.filter(i=>i.order_id===o.id);
-    o._flash = prevOrderIds.size > 0 && !prevOrderIds.has(o.id);
+    o._flash = hasLoadedOrders && !prevOrderIds.has(o.id);
     fresh[o.id] = o;
   }
   prevOrderIds = new Set(r.orders.map(o=>o.id));
   liveOrders = fresh;
+  hasLoadedOrders = true;
   drawOrders();
+  if(hasNewOrders) playOrderAlert();
 }
 
 async function setStatus(id, status){
@@ -719,15 +802,24 @@ function renderAdmin(){
       <div class="cbtns">
         <button class="chipbtn ${adminView==='report'?'on':''}" onclick="adminGo('report')">📊 ${t('reports')}</button>
         <button class="chipbtn ${adminView==='menu'?'on':''}" onclick="adminGo('menu')">☕ ${t('menu_tab')}</button>
+        <button class="chipbtn ${adminView==='qr'?'on':''}" onclick="adminGo('qr')">▦ ${t('qr_tab')}</button>
       </div>
     </div>
     <div id="adminBody"></div>
   </div>`;
   if(adminView === 'report') renderReport();
-  else renderMenuAdmin();
+  else if(adminView === 'menu') renderMenuAdmin();
+  else renderAdminQR();
 }
 
 function adminGo(view){ adminView = view; renderAdmin(); }
+
+function renderAdminQR(){
+  const body = document.getElementById('adminBody');
+  if(!body) return;
+  body.innerHTML = tableQRHTML();
+  initScrollReveal(body);
+}
 
 async function tryAdminPin(){
   adminPin = document.getElementById('pinIn').value.trim();
@@ -860,7 +952,7 @@ function drawOrders(){
          <button class="btn-paid" onclick="setStatus('${o.id}','paid')">${t('btn_paid')}</button>`
       : `<button class="btn-paid" onclick="setStatus('${o.id}','paid')">${t('btn_paid')}</button>`;
     html += `<div class="order ${o.status} ${o._flash ? 'newflash' : ''}">
-      <div class="head"><span class="tnum">${t('table')} ${o.table_number}</span> ${st} <span class="time">${time}</span></div>
+      <div class="head"><span class="tnum">${t('table_no')} ${o.table_number}</span> ${st} <span class="time">${time}</span></div>
       <div class="lines">${lines}</div>
       <div class="ototal">${t('total')}: ${o.total} ${t('egp')}</div>
       <div class="actions">${btns}</div>
@@ -876,18 +968,7 @@ async function renderQR(){
   stopPolling();
   document.getElementById('cartbar').classList.remove('show');
   const app = document.getElementById('app');
-  app.innerHTML = `<div class="center"><p>${t('menu_loading')}</p></div>`;
-  const {data} = await sb.from('cafe_tables').select('*').order('table_number');
-  let html = `<div class="center noprint"><h2>${t('qr_title')}</h2><p>${t('qr_hint')}</p><br>
-    <button class="cta noprint" onclick="window.print()">${t('print')}</button><br><br></div><div class="qrgrid">`;
-  (data||[]).forEach((tb, i)=>{
-    const url = SITE_URL + '/?table=' + tb.table_number;
-    const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(url);
-    const lbl = lang==='ar' ? (tb.label_ar || ('ترابيزة '+tb.table_number)) : (tb.label_en || ('Table '+tb.table_number));
-    html += `<div class="qrcard" style="--i:${i}"><img src="${qr}" alt="QR" onerror="imgFallback(this)"><div class="t">${lbl}</div><small>كافيه الفؤاد</small></div>`;
-  });
-  html += '</div>';
-  app.innerHTML = html;
+  app.innerHTML = tableQRHTML();
   initScrollReveal(app);
 }
 
